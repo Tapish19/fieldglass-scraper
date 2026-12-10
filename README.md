@@ -35,7 +35,7 @@ Use Node.js 22.20 or later in the 22.x series and npm. The frontend and backend 
 POST /api/summarize
 Content-Type: application/json
 
-{"url":"https://info.cern.ch/hypertext/WWW/TheProject.html"}
+{"url":"https://www.rfc-editor.org/rfc/rfc1149.html"}
 ```
 
 1. The backend validates the URL, resolves its hostname, and connects to a checked public IP. It checks each redirect and reads up to 2 MiB of HTML.
