@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8f3"><meta name="description" content="Turn a public webpage into a short, readable AI summary.">
+<title>Fieldglass · Webpage summarizer</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/styles.css"><script src="/app.js" defer></script>
+</head>
+<body>
+<header><div class="bar"><span class="brand"><i class="logo" aria-hidden="true"></i>Fieldglass</span><a href="https://github.com/Tapish19/fieldglass-scraper">Source code</a></div></header>
+<main>
+<section class="intro"><div class="kicker">Webpage summarizer</div><h1>Get the <em>short version.</em></h1><p>Turn an article or webpage into a few clear sentences.</p></section>
+<form id="form">
+<label for="url">Webpage URL</label>
+<div class="controls"><input type="url" id="url" name="url" placeholder="https://example.com/article" required maxlength="4096" autocomplete="url" autocapitalize="none" spellcheck="false"><button id="submit" type="submit">Summarize</button></div>
+<div class="examples"><span>Try a page</span><button type="button" data-url="https://info.cern.ch/hypertext/WWW/TheProject.html">The first website</button><button type="button" data-url="https://www.rfc-editor.org/rfc/rfc2606.html">Internet domains</button></div>
+</form>
+<section class="sheet" aria-labelledby="result-title" aria-busy="false">
+<div class="sheet-head"><h2 id="result-title">Summary</h2><span id="status" role="status">Ready</span></div>
+<div class="sheet-body"><div id="empty"><i class="paper" aria-hidden="true"></i><p>Your summary will appear here.</p></div><div id="result" hidden><a id="source" target="_blank" rel="noopener noreferrer"></a><p id="summary"></p><small id="meta"></small></div><p id="message" role="alert" hidden></p></div>
+</section>
+</main></body></html>
