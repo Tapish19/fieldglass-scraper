@@ -25,8 +25,7 @@ export default async function handler(req, res) {
       try { body = JSON.parse(body); } catch { throw new RequestError(400, 'The request contains invalid JSON.'); }
     }
     const page = await scrape(body?.url);
-    const runtimeToken = process.env.VERCEL === '1' ? req.headers['x-vercel-oidc-token'] : undefined;
-    const result = await summarize(page, runtimeToken);
+    const result = await summarize(page);
     res.end(JSON.stringify({ url: page.url, title: page.title, words: page.words, ...result }));
   } catch (error) {
     res.statusCode = error instanceof RequestError ? error.status : 500;

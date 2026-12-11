@@ -16,7 +16,7 @@ Use Node.js 22.20 or later in the 22.x series and npm. The frontend and backend 
    npm ci
    ```
 
-2. Create an API key in your [Vercel AI Gateway dashboard](https://vercel.com/dashboard/ai-gateway). Copy `.env.example` to **`.env` in the project root**, alongside `package.json`. On macOS or Linux use `cp .env.example .env`. In PowerShell use `Copy-Item .env.example .env`.
+2. The default Hugging Face summarizer works without an API key or an environment file. To use your own Vercel AI Gateway key, copy `.env.example` to **`.env` in the project root**, alongside `package.json`. On macOS or Linux use `cp .env.example .env`. In PowerShell use `Copy-Item .env.example .env`. Create the optional key in your [Vercel AI Gateway dashboard](https://vercel.com/dashboard/ai-gateway).
 
    Set the values in that file:
 
@@ -40,13 +40,15 @@ Content-Type: application/json
 
 1. The backend validates the URL, resolves its hostname, and connects to a checked public IP. It checks each redirect and reads up to 2 MiB of HTML.
 2. The HTML parser removes navigation, scripts, and other peripheral content, then prefers article or main text. For long pages, the backend samples the beginning, middle, and end.
-3. The backend reads the [AI Gateway model catalog](https://ai-gateway.vercel.sh/v1/models) and selects a language model with explicit zero input and output prices. It sends the extracted text to the chat completions API and requests a factual paragraph of 2–4 sentences. If free models are unavailable, the API returns a retryable error. The app requires no paid model or OpenAI key.
+3. By default, the backend submits a bounded excerpt to a public Hugging Face Space, waits for its completion event, and returns the short summary from `facebook/bart-large-cnn`. The Space is shared and may temporarily queue or decline requests. [Summarization Space](https://huggingface.co/spaces/ANASAKHTAR/text_summarization)
+
+   With `AI_GATEWAY_API_KEY` configured, the backend uses the [AI Gateway model catalog](https://ai-gateway.vercel.sh/v1/models) to select a language model with explicit zero input and output prices and requests a paragraph of 2–4 sentences.
 4. The JSON response contains `summary`, `title`, `url`, `words`, and `model`. Errors return an HTTP error status and a JSON `error` message. The browser shows loading, success, and error states.
 
 The scraper supports public, server-rendered HTML over standard HTTP and HTTPS ports. Pages that require sign-in or client-side rendering may provide too little text. Private network destinations and non-HTML downloads are rejected. Text selected for summarization is sent to the AI provider.
 
 ## Deploy on Vercel
 
-Import the GitHub repository into Vercel, select **Other** as the framework, and keep the repository root as the project directory. The checked-in `vercel.json` selects `public/` as the static output and configures the API function. Enable the project's **OIDC token** setting so the function can authenticate to AI Gateway. Alternatively, add `AI_GATEWAY_API_KEY` as a server-side production environment variable. Deploy, open the production URL, and submit a public article.
+Import the GitHub repository into Vercel, select **Other** as the framework, and keep the repository root as the project directory. The checked-in `vercel.json` selects `public/` as the static output and configures the API function. Keep `AI_GATEWAY_API_KEY` empty to use Hugging Face, or set it as a server-side production environment variable to use AI Gateway. Deploy, open the production URL, and submit a public article.
 
 [AI Gateway authentication](https://vercel.com/docs/ai-gateway/authentication-and-byok) · [Model pricing](https://vercel.com/ai-gateway/models)
